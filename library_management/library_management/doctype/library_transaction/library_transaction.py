@@ -11,7 +11,7 @@ class LibraryTransaction(Document):
 
     def before_submit(self):
 
-        # ISSUE
+        
         if self.type == "Issue":
             self.validate_issue()
             self.validate_maximum_limit()
@@ -20,7 +20,6 @@ class LibraryTransaction(Document):
             article.status = "Issued"
             article.save()
 
-        # RETURN
         elif self.type == "Return":
             self.validate_return()
             self.validate_return_member()
